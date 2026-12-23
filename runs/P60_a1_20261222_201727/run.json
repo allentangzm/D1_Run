@@ -1,0 +1,22 @@
+{
+ "trial": "P60",
+ "attempt": 1,
+ "route": "Early",
+ "steps": "left=45 pause=3 walk=0.566 pause=3 right=45 pause=3 walk=2 pause=30",
+ "start": "2026-12-22 20:17:27",
+ "status": "COMPLETED",
+ "exit_code": 0,
+ "front_avoidance": "off",
+ "controller_sha256": "e5cd45b7a4783673883b3c386d5971ab816c0eb5eba11f1a279cc0ec9091680e",
+ "folder": "P60_a1_20261222_201727",
+ "dog_log": "run_P60_a1_201727.log",
+ "robot_est_x_cm": 240,
+ "robot_est_y_cm": 59,
+ "dog_rec": "rec_121838_16384.csv",
+ "x_forward_cm": "",
+ "y_left_cm": "",
+ "nose_to_wall_cm": "",
+ "contact": "",
+ "video": "",
+ "notes": ""
+}

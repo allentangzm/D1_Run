@@ -1,0 +1,22 @@
+{
+ "trial": "P53",
+ "attempt": 1,
+ "route": "Late",
+ "steps": "walk=2 pause=3 left=45 pause=3 walk=0.566 pause=30",
+ "start": "2026-12-22 19:50:48",
+ "status": "COMPLETED",
+ "exit_code": 0,
+ "front_avoidance": "off",
+ "controller_sha256": "e5cd45b7a4783673883b3c386d5971ab816c0eb5eba11f1a279cc0ec9091680e",
+ "folder": "P53_a1_20261222_195048",
+ "dog_log": "run_P53_a1_195048.log",
+ "robot_est_x_cm": 246,
+ "robot_est_y_cm": 28,
+ "dog_rec": "rec_115152_10875.csv",
+ "x_forward_cm": "",
+ "y_left_cm": "",
+ "nose_to_wall_cm": "",
+ "contact": 0,
+ "video": "",
+ "notes": ""
+}
