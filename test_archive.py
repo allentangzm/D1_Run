@@ -1,4 +1,5 @@
 """Offline regression checks. No controller, network, or external process is needed."""
+import csv
 import importlib.util
 import json
 from pathlib import Path
@@ -58,6 +59,68 @@ class ArchiveTests(unittest.TestCase):
             self.assertEqual(len(rows), 1)
             for key in ["dog_rec", "robot_est_x_cm", "robot_est_y_cm", "status", "route", "steps"]:
                 self.assertEqual(rows[0][key], record[key], (trial, key))
+
+    def test_box_records_and_log_matches(self):
+        files = sorted((ROOT / "D1_Run_Box/runs").glob("P*/run.json"))
+        self.assertEqual(len(files), 6)
+        for path in files:
+            record = json.loads(path.read_text())
+            trial = record["trial"]
+            lines = (path.parent / record["dog_log"]).read_text().splitlines()
+            answers = [] if trial == "P61" else ["SKIP"]
+            if record["route"] == "TwoMiddle":
+                answers.append("1")
+            answers.extend(["GO", str(record["contact"]), "", "", ""])
+            result, rows = self.replay(self.day6, trial, lines, answers, 0)
+            self.assertEqual(result, 0)
+            self.assertEqual(len(rows), 1)
+            for key in ("route", "status", "dog_rec", "robot_est_x_cm", "robot_est_y_cm",
+                        "contact", "steps", "box_cm", "start_pose", "controller_sha256"):
+                self.assertEqual(rows[0][key], record[key], (trial, key))
+
+    def test_summaries_and_telemetry(self):
+        for root, first, last, samples, events in [
+            (ROOT, 47, 60, 44387, 676),
+            (ROOT / "D1_Run_Box", 61, 66, 22445, 408),
+        ]:
+            with (root / "runs/results.csv").open(encoding="utf-8-sig", newline="") as f:
+                summary = list(csv.DictReader(f))
+            expected = [f"P{i}" for i in range(first, last + 1)]
+            self.assertEqual(sorted(r["trial"] for r in summary), expected)
+            total = lines = 0
+            for row in summary:
+                folder = root / "runs" / row["folder"]
+                record = json.loads((folder / "run.json").read_text())
+                self.assertEqual(row, {k: str(record[k]) for k in row})
+                log = (folder / record["dog_log"]).read_text().splitlines()
+                self.assertIn(" -> ".join(record["steps"].split()), log[0])
+                self.assertTrue(log[-2].endswith("/" + record["dog_rec"]))
+                self.assertEqual(log[-1], "exit=" + row["exit_code"])
+                self.assertTrue(any(line.endswith(" Hold 30 s") for line in log))
+                self.assertTrue(any(" Prone confirmed " in line for line in log))
+                self.assertEqual(sum(" Timing " in line for line in log),
+                                 1 + sum(not v.startswith("pause=") for v in record["steps"].split()))
+                lines += len(log)
+                with (folder / record["dog_rec"]).open(newline="") as f:
+                    reader = csv.DictReader(f)
+                    self.assertEqual(reader.fieldnames[0], "t")
+                    count = sum(1 for _ in reader)
+                self.assertGreater(count, 0)
+                total += count
+            self.assertEqual((total, lines), (samples, events))
+
+    def test_route_versions_and_choices(self):
+        old = load(ROOT / "D1_Run_Box/backup_20261223_left_detour/d1run.py")
+        self.assertEqual(old.ROUTES["Two"], self.day6.ROUTES["TwoLeft"])
+        self.assertEqual(old.ROUTES["One"], self.day6.ROUTES["One"])
+        self.assertNotEqual(old.ROUTES["Two"], self.day6.ROUTES["TwoMiddle"])
+        latest = [{"trial": "P62", "route": "TwoMiddle", "status": "COMPLETED"}]
+        for answer, history, expected in [
+            ("", [], None), ("1", [], "TwoMiddle"), ("2", [], "TwoLeft"),
+            ("", latest, "TwoMiddle"), ("2", latest, "TwoLeft"),
+        ]:
+            with patch.object(self.day6, "ask", return_value=answer), patch.object(self.day6, "say"):
+                self.assertEqual(self.day6.choose(history), expected)
 
     def test_failed_stand_and_abort_remain_distinct(self):
         fields = self.day6.LOG_LABELS

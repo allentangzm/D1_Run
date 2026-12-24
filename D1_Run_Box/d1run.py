@@ -14,7 +14,7 @@ import csv, fcntl, json, os, queue, re, select, shlex, signal, subprocess, sys, 
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-# The controller emits fixed wire labels. Keep their exact spelling in the data file.
+# Match the English event labels in this offline archive.
 LOG_LABELS = json.loads((HERE / "../controller_labels.json").read_text(encoding="utf-8"))
 RUNS = Path(os.environ.get("D1RUN_OUT", str(HERE / "runs")))
 HOST = os.environ.get("D1_HOST", "d1.invalid")
@@ -24,11 +24,16 @@ USER = "robot-user@" + HOST
 SHA = "e5cd45b7a4783673883b3c386d5971ab816c0eb5eba11f1a279cc0ec9091680e"   # Onboard d1_walk.py used for P46 on December 22
 
 # One (P61, P63, P65) passes left of a single box. Planned legs measured 113.14, 120 and 56.57 cm.
-# Two (P62, P64, P66) was redesigned on December 22 after the original plan predicted contact. This version detours left of both boxes.
-# As on Day 5, neither plan used measured stride corrections. The prone start placed the nose at the lower edge of E facing H.
+# Two-box trials (P62, P64, P66) offered the on-site operator two routes with the same box placement.
+#   TwoMiddle passes between the boxes. The planned start risked contact with the larger box. On December 23 measured errors informed revised turns and distances.
+#   TwoLeft passes left of both boxes. Designed on December 22.
+# As on Day 5, One and TwoLeft omit measured stride corrections. The prone start placed the nose at the lower edge of E facing H.
 ROUTES = {"One": "left=45 pause=3 walk=1.1314 pause=3 right=45 pause=3 walk=1.2 pause=3 right=45 pause=3 walk=0.5657 pause=30",
-          "Two": "left=75 pause=3 walk=1.2423 pause=3 right=75 pause=3 walk=1.2785 pause=3 right=45 pause=3 walk=1.1314 pause=30"}
-PLAN = {"P61": "One", "P63": "One", "P65": "One", "P62": "Two","P64": "Two", "P66": "Two"}
+          "TwoMiddle": "walk=1.12 pause=3 left=35 pause=3 walk=0.7 pause=3 right=40 pause=3 walk=0.65 pause=30",
+          "TwoLeft": "left=75 pause=3 walk=1.2423 pause=3 right=75 pause=3 walk=1.2785 pause=3 right=45 pause=3 walk=1.1314 pause=30"}
+WAY = {"One": "left detour", "TwoMiddle": "between the boxes", "TwoLeft": "left of both boxes"}
+CHOICE = {"1": "TwoMiddle", "2": "TwoLeft"}
+PLAN = {"P61": "One", "P63": "One", "P65": "One", "P62": "Two", "P64": "Two", "P66": "Two"}
 DONE_BEFORE = {}
 NAME = {"One": "One box", "Two": "Two boxes"}
 BOX = {"One": "box1 center 120,20; 35 long x 23 wide x 12.5 high", "Two": "box1 center 80,60; 35 x 23 x 12.5 high; box2 center 160,-20; 29.5 x 22 x 11.2 high"}
@@ -36,7 +41,10 @@ START = "prone, nose at lower edge of E, facing H"
 # Near-edge midpoints relative to E. Long edges face forward.
 SETUP = {"One": ["Large box only (35 × 23 cm). Near-edge midpoint 102.5 cm forward and 20 cm left of E. Small box removed."],
          "Two": ["Large box (35 × 23 cm). Near-edge midpoint 62.5 cm forward and 60 cm left of E.", "Small box (29.5 × 22 cm). Near-edge midpoint 145.25 cm forward and 20 cm right of E."]}
-CLEAR = {"One": "1.7", "Two": "2.4"}
+CLEAR = {"One": "1.7", "TwoMiddle": "1.7", "TwoLeft": "2.4"}
+AIM = {"One": "A rightward heading error brings the robot closer to the box.",
+       "TwoMiddle": "The middle route allows about 10 cm per side. The original head-to-tail offset tolerance relative to E–H was 3 cm. Either heading error risks contact, especially to the right.",
+       "TwoLeft": "A rightward heading error brings the robot closer to the box."}
 
 MOVING = r"^[^ ]*[Pp]ython[^ ]* .*d1_walk[.]py (run|route|stand)"
 # Stop the walking process, release control and return to prone. Recheck for a process that started during the stop request.
@@ -127,6 +135,22 @@ def used(rs):
 def ask(text): return input(text).strip()
 
 
+def choose(rs):
+    """Return the selected two-box route name, or None to cancel. Enter keeps a previous choice if available."""
+    old = [r for r in rs if r["route"] in CHOICE.values() and r["status"] != "NOT_STARTED"]
+    say("\nTwo routes share the same box positions.")
+    say("  1  Middle route. About 10 cm per side. Historical model estimate of contact was 7% to 8% per trial. Alignment matters.")
+    say("  2  Left detour. About 40 cm to the boxes. The historical model predicted no contact. This longer path required 2.4 m on the left.")
+    if old: say("%s used %s. Pool the three trials only if all used the same route." % (old[-1]["trial"], WAY[old[-1]["route"]]))
+    while True:
+        s = ask("Select 1 or 2, then press Enter. Enter alone %s > " % ("keeps the previous route" if old else "cancels")).replace(chr(0xFF11), "1").replace(chr(0xFF12), "2")
+        if not s: return old[-1]["route"] if old else None
+        if s in CHOICE: break
+        say("  Enter 1 or 2 only")
+    if old and CHOICE[s] != old[-1]["route"]: say("  Route changed. Do not pool this trial with %s." % old[-1]["trial"])
+    return CHOICE[s]
+
+
 def ask_number(text, lo, hi):
     while True:
         s = ask(text).replace(chr(0xFF0D), "-").replace(chr(0x3002), ".")
@@ -195,15 +219,19 @@ def follow(log, stopper, stopped=False):
 
 
 def run(trial):
-    route, rs = PLAN[trial], load(); steps = ROUTES[route]; taken = used(rs)
+    boxes, rs = PLAN[trial], load(); taken = used(rs)
     todo = [t for t in PLAN if t not in taken]
-    say("\n%s  %s, left detour. Target 240 cm forward and 40 cm left" % (trial, NAME[route])); say("Actions  stand -> " + " -> ".join(steps.split()) + " -> prone")
+    say("\n%s  %s  Target 240 cm forward and 40 cm left" % (trial, NAME[boxes]))
     if trial in taken:
         say("\nWarning. Trial %s has already run%s. Keep a retry separate from the original result." % (trial, " (%s)" % DONE_BEFORE[trial] if trial in DONE_BEFORE else ""))
         if ask("Type REPEAT and press Enter to confirm a retry. Enter alone cancels > ") != "REPEAT": return 1
     elif todo and trial != todo[0]:
         say("\nThe schedule calls for %s before %s." % (todo[0], trial))
         if ask("Type SKIP and press Enter to confirm a change of order. Enter alone cancels > ") != "SKIP": return 1
+
+    route = choose(rs) if boxes == "Two" else boxes
+    if not route: say("No motion requested."); return 1
+    steps = ROUTES[route]; say("\nRoute  %s\nActions  stand -> " % WAY[route] + " -> ".join(steps.split()) + " -> prone")
 
     connect(); say("\nChecking robot status ...")
     code, out = dog("python3 -I -c \"import hashlib,os;print(hashlib.sha256(open(os.path.expanduser('~/d1_walk/d1_walk.py'),'rb').read()).hexdigest())\"")
@@ -213,8 +241,8 @@ def run(trial):
     b = time.time(); code, _ = dog("true", 5); b = time.time() - b
     if code or b > 1.5: say("Connection delay (%.1f s) prevents timely stopping. Start blocked." % b); return 1
 
-    big("Warning. Front protection is off. The robot will not stop for people or boxes. Preflight checklist", "1. Robot prone, nose at the lower edge of E, head facing H. A rightward heading error brings the robot closer to the box.",
-        "2. Trial (%s). Box positions remeasured, long sides aligned forward." % NAME[route], *("   " + l for l in SETUP[route]),
+    big("Warning. Front protection is off. The robot will not stop for people or boxes. Preflight checklist", "1. Robot prone, nose at the lower edge of E, head facing H. " + AIM[route],
+        "2. Trial (%s), %s. Box positions remeasured, long sides aligned forward." % (NAME[boxes], WAY[route]), *("   " + l for l in SETUP[boxes]),
         "3. Historical setup had only boxes within %s m left and 3 m ahead of E. Observers stood to the right, over 1 m from the E–H line." % CLEAR[route],
         "4. Camera recording the start, boxes and finish", "", "Enter requests a stop. The historical estimate was about 8 s to lie down. Request an immediate stop if contact seems imminent.")
     flush_keys()
@@ -222,7 +250,7 @@ def run(trial):
 
     n = 1 + sum(r["trial"] == trial for r in rs); tag = "%s_a%d" % (trial, n); stamp = time.strftime("%Y%m%d_%H%M%S"); log = "run_%s_%s.log" % (tag, stamp[9:])
     r = dict(trial=trial, attempt=n, route=route, steps=steps, start=time.strftime("%Y-%m-%d %H:%M:%S"), status="UNKNOWN", exit_code="",
-             front_avoidance="off", box_cm=BOX[route], start_pose=START, controller_sha256=SHA, folder="%s_%s" % (tag, stamp), dog_log=log)
+             front_avoidance="off", box_cm=BOX[boxes], start_pose=START, controller_sha256=SHA, folder="%s_%s" % (tag, stamp), dog_log=log)
     save(r)
     stopper = threading.Event()
     for g in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP): signal.signal(g, lambda *_: stopper.set())   # Ctrl-C and window closure also request a stop.
@@ -279,7 +307,7 @@ def listing():
     rs = load()
     for t, route in PLAN.items():
         mine = [r for r in rs if r["trial"] == t]
-        say(t, route.ljust(7), "; ".join("Attempt %d %s %s forward %s left %s" % (r["attempt"], r["start"][5:16], r["status"], r.get("x_forward_cm", ""), r.get("y_left_cm", ""))
+        say(t, route.ljust(7), "; ".join("Attempt %d %s %s %s forward %s left %s" % (r["attempt"], r["start"][5:16], WAY.get(r["route"], r["route"]), r["status"], r.get("x_forward_cm", ""), r.get("y_left_cm", ""))
                                           for r in mine) or DONE_BEFORE.get(t, "Pending"))
 
 
@@ -288,7 +316,9 @@ def main(a):
     if what in ("-h", "--help", "help"): say(__doc__); return 0
     if what == "list" and len(a) == 1: listing(); return 0
     if what == "show" and len(a) == 2 and a[1].upper() in PLAN:
-        t = a[1].upper(); say(t, PLAN[t], "stand -> " + " -> ".join(ROUTES[PLAN[t]].split()) + " -> prone"); return 0
+        t = a[1].upper()
+        for k in (CHOICE.values() if PLAN[t] == "Two" else [PLAN[t]]): say(t, WAY[k] + "  stand -> " + " -> ".join(ROUTES[k].split()) + " -> prone")
+        return 0
     if what == "stop" and len(a) == 1:
         code = stop()
         if code == 255 and sys.stdin.isatty(): connect(); code = stop()   # Reconnect if the shared connection has closed, then request another stop.

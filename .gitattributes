@@ -1,0 +1,5 @@
+# Preserve recorded bytes across platforms, including the original CSV line endings.
+*.csv -text whitespace=cr-at-eol
+*.json -text
+*.log -text
+*.png binary

@@ -1,0 +1,74 @@
+Stand up -> left=45 -> pause=3 -> walk=1.1314 -> pause=3 -> right=45 -> pause=3 -> walk=1.2 -> pause=3 -> right=45 -> pause=3 -> walk=0.5657 -> pause=30 -> lie flat
+2.05 Current state mode 10/999 height 0.06 roll 0.00 pitch -0.01 position (2.48,1.02) forward speed -0.00
+6.12 Battery 50.0
+7.12 Stand up
+11.50 Standing stable mode 18/1 height 0.33 roll -0.00 pitch -0.01 position (2.52,1.04) forward speed 0.00
+12.01 Turn left in place 45 deg, stick 0.5
+12.01 turned 0 deg mode 18/1 height 0.33 roll -0.00 pitch 0.00 position (2.52,1.04) forward speed 0.00
+12.52 turned 4 deg mode 18/1 height 0.33 roll 0.01 pitch 0.00 position (2.52,1.04) forward speed 0.02
+13.02 turned 17 deg mode 18/1 height 0.32 roll -0.01 pitch 0.04 position (2.52,1.06) forward speed -0.00
+13.52 turned 30 deg mode 18/1 height 0.32 roll -0.01 pitch 0.02 position (2.52,1.07) forward speed 0.02
+13.97 Stop, target angle reached, turned 41 deg, elapsed 2.0 s
+14.68 Total turn after settling 43 deg
+14.68 Hold 3 s
+17.70 Walk forward 1.1314 m
+17.70 odometry 0.00 m, stick estimate 0.00 m mode 18/1 height 0.32 roll -0.02 pitch 0.02 position (2.52,1.08) forward speed 0.00
+18.16 First step (delay after stick input 0.5 s)
+18.21 odometry 0.01 m, stick estimate 0.05 m mode 18/1 height 0.34 roll -0.02 pitch -0.13 position (2.53,1.09) forward speed 0.28
+18.71 odometry 0.27 m, stick estimate 0.30 m mode 18/1 height 0.32 roll 0.01 pitch -0.02 position (2.62,1.33) forward speed 0.49
+19.22 odometry 0.52 m, stick estimate 0.55 m mode 18/1 height 0.32 roll 0.00 pitch -0.02 position (2.71,1.56) forward speed 0.47
+19.72 odometry 0.75 m, stick estimate 0.81 m mode 18/1 height 0.32 roll 0.01 pitch -0.01 position (2.79,1.78) forward speed 0.49
+20.22 odometry 0.99 m, stick estimate 1.06 m mode 18/1 height 0.32 roll 0.00 pitch -0.00 position (2.88,2.01) forward speed 0.51
+20.43 Stop, target distance reached, odometry 1.08 m, stick estimate 1.16 m, elapsed 2.7 s
+21.13 Segment length after settling 1.15 m
+21.13 Hold 3 s
+24.15 Turn right in place 45 deg, stick 0.5
+24.16 turned -0 deg mode 18/1 height 0.32 roll -0.02 pitch 0.04 position (2.92,2.16) forward speed 0.00
+24.66 turned 3 deg mode 18/1 height 0.32 roll -0.04 pitch 0.05 position (2.92,2.16) forward speed -0.02
+25.16 turned 14 deg mode 18/1 height 0.32 roll 0.03 pitch 0.04 position (2.94,2.17) forward speed -0.02
+25.66 turned 27 deg mode 18/1 height 0.32 roll 0.04 pitch -0.00 position (2.94,2.18) forward speed 0.03
+26.17 turned 39 deg mode 18/1 height 0.33 roll 0.02 pitch -0.00 position (2.95,2.18) forward speed 0.02
+26.27 Stop, target angle reached, turned 41 deg, elapsed 2.1 s
+26.97 Total turn after settling 42 deg
+26.97 Hold 3 s
+29.98 Walk forward 1.2 m
+29.98 odometry 0.00 m, stick estimate 0.00 m mode 18/1 height 0.33 roll 0.04 pitch 0.02 position (2.95,2.18) forward speed 0.00
+30.44 First step (delay after stick input 0.5 s)
+30.49 odometry 0.02 m, stick estimate 0.05 m mode 18/1 height 0.33 roll 0.03 pitch -0.10 position (2.97,2.18) forward speed 0.36
+30.99 odometry 0.28 m, stick estimate 0.30 m mode 18/1 height 0.32 roll 0.01 pitch -0.03 position (3.20,2.31) forward speed 0.46
+31.49 odometry 0.54 m, stick estimate 0.55 m mode 18/1 height 0.32 roll -0.01 pitch -0.01 position (3.42,2.43) forward speed 0.44
+31.99 odometry 0.78 m, stick estimate 0.80 m mode 18/1 height 0.32 roll 0.00 pitch -0.00 position (3.63,2.54) forward speed 0.44
+32.50 odometry 1.01 m, stick estimate 1.06 m mode 18/1 height 0.32 roll -0.01 pitch -0.00 position (3.84,2.66) forward speed 0.45
+32.75 Stop, target distance reached, odometry 1.14 m, stick estimate 1.18 m, elapsed 2.8 s
+33.46 Segment length after settling 1.20 m
+33.46 Hold 3 s
+36.48 Turn right in place 45 deg, stick 0.5
+36.48 turned -0 deg mode 18/1 height 0.32 roll -0.01 pitch 0.03 position (4.01,2.75) forward speed 0.00
+36.98 turned 5 deg mode 18/1 height 0.32 roll -0.03 pitch 0.04 position (4.01,2.75) forward speed 0.00
+37.49 turned 16 deg mode 18/1 height 0.32 roll 0.02 pitch -0.01 position (4.02,2.75) forward speed 0.03
+37.99 turned 28 deg mode 18/1 height 0.32 roll 0.02 pitch -0.01 position (4.03,2.75) forward speed 0.05
+38.50 Stop, target angle reached, turned 41 deg, elapsed 2.0 s
+39.20 Total turn after settling 41 deg
+39.20 Hold 3 s
+42.23 Walk forward 0.5657 m
+42.23 odometry 0.00 m, stick estimate 0.00 m mode 18/1 height 0.33 roll 0.03 pitch 0.02 position (4.04,2.73) forward speed 0.00
+42.68 First step (delay after stick input 0.5 s)
+42.73 odometry 0.02 m, stick estimate 0.05 m mode 18/1 height 0.33 roll 0.00 pitch -0.12 position (4.06,2.73) forward speed 0.35
+43.23 odometry 0.30 m, stick estimate 0.30 m mode 18/1 height 0.32 roll -0.02 pitch -0.02 position (4.34,2.70) forward speed 0.54
+43.63 Stop, target distance reached, odometry 0.51 m, stick estimate 0.50 m, elapsed 1.4 s
+44.34 Segment length after settling 0.57 m
+44.34 Hold 30 s
+75.86 Stick released mode 18/1 height 0.32 roll 0.03 pitch 0.02 position (4.61,2.66) forward speed 0.00
+75.86 Lie down
+78.27 Stable crouch, release torque and lie flat mode 51/999 height 0.16 roll 0.01 pitch -0.01 position (4.60,2.66) forward speed -0.00
+80.49 Prone confirmed mode 0/999 height 0.07 roll 0.01 pitch -0.05 position (4.57,2.67) forward speed -0.00
+80.49 Timing heading reference 12.00
+80.50 Timing turn start 12.01 release 13.97 settled 14.16
+80.51 Timing walk start 17.70 release 20.43 settled 20.84
+80.53 Timing turn start 24.15 release 26.27 settled 27.56
+80.54 Timing walk start 29.98 release 32.75 settled 33.38
+80.55 Timing turn start 36.48 release 38.50 settled 39.22
+80.56 Timing walk start 42.23 release 43.63 settled 44.24
+80.56 Onboard endpoint, forward 254 cm, left 60 cm, heading change to the right 38 deg
+80.59 Telemetry ~/d1_walk/rec_150147_28260.csv
+exit=0

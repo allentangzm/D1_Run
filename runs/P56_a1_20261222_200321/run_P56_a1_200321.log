@@ -1,44 +1,44 @@
-站起 -> left=9.46 -> pause=3 -> walk=1.2166 -> pause=3 -> walk=1.2166 -> pause=30 -> 趴平 
-  2.05 当前： 模式10/999 高0.06 滚0.01 俯-0.01 位(-5.08,-0.53) 前速-0.00
-  6.13 电量 70.0
-  7.13 站起
- 11.50 站稳： 模式18/1 高0.33 滚-0.00 俯-0.01 位(-5.05,-0.49) 前速0.00
- 12.02 原地左转 9.46 度，摇杆 0.5
- 12.02   转了 0 度 模式18/1 高0.33 滚-0.00 俯0.00 位(-5.05,-0.49) 前速0.00
- 12.53   转了 4 度 模式18/1 高0.33 滚0.01 俯0.01 位(-5.05,-0.49) 前速0.02
- 12.58 停：转到了，转了 6 度，用时 0.6 s
- 13.28 站定后一共转了 8 度
- 13.28 停 3 秒
- 16.29 往前走 1.2166 米
- 16.29   里程计 0.00 m，按推杆算 0.00 m 模式18/1 高0.32 滚-0.02 俯0.03 位(-5.05,-0.47) 前速0.00
- 16.80   迈步了（推杆后 0.5 秒）
- 16.80   里程计 0.01 m，按推杆算 0.03 m 模式18/1 高0.33 滚-0.01 俯-0.05 位(-5.05,-0.47) 前速0.18
- 17.30   里程计 0.24 m，按推杆算 0.28 m 模式18/1 高0.32 滚0.04 俯-0.04 位(-4.91,-0.28) 前速0.56
- 17.80   里程计 0.49 m，按推杆算 0.53 m 模式18/1 高0.32 滚0.01 俯-0.04 位(-4.77,-0.08) 前速0.51
- 18.31   里程计 0.72 m，按推杆算 0.78 m 模式18/1 高0.32 滚0.02 俯-0.04 位(-4.63,0.11) 前速0.48
- 18.81   里程计 0.96 m，按推杆算 1.03 m 模式18/1 高0.32 滚0.01 俯-0.04 位(-4.49,0.30) 前速0.51
- 19.21 停：走到了，里程计 1.16 m，按推杆算 1.23 m，用时 2.9 s
- 19.92 站定后这段一共 1.24 m
- 19.92 停 3 秒
- 22.94 往前走 1.2166 米
- 22.94   里程计 0.00 m，按推杆算 0.00 m 模式18/1 高0.33 滚-0.02 俯0.02 位(-4.32,0.53) 前速0.00
- 23.39   迈步了（推杆后 0.5 秒）
- 23.44   里程计 0.02 m，按推杆算 0.05 m 模式18/1 高0.33 滚-0.01 俯-0.07 位(-4.31,0.55) 前速0.35
- 23.94   里程计 0.26 m，按推杆算 0.30 m 模式18/1 高0.32 滚0.02 俯-0.03 位(-4.17,0.75) 前速0.50
- 24.44   里程计 0.52 m，按推杆算 0.55 m 模式18/1 高0.32 滚0.00 俯-0.02 位(-4.04,0.97) 前速0.47
- 24.95   里程计 0.76 m，按推杆算 0.80 m 模式18/1 高0.32 滚-0.00 俯0.00 位(-3.92,1.18) 前速0.44
- 25.45   里程计 1.01 m，按推杆算 1.06 m 模式18/1 高0.32 滚-0.01 俯0.00 位(-3.80,1.39) 前速0.45
- 25.75 停：走到了，里程计 1.15 m，按推杆算 1.21 m，用时 2.8 s
- 26.45 站定后这段一共 1.23 m
- 26.45 停 30 秒
- 58.01 已松杆： 模式18/1 高0.33 滚-0.03 俯0.03 位(-3.68,1.58) 前速0.00
- 58.01 趴下
- 60.43 蹲稳了，卸力趴平： 模式51/999 高0.16 滚0.01 俯-0.01 位(-3.67,1.56) 前速-0.00
- 62.65 趴平了： 模式0/999 高0.06 滚0.00 俯-0.01 位(-3.69,1.53) 前速-0.00
- 62.65 计时 航向参考 12.01
- 62.66 计时 turn：开始 12.02 松杆 12.58 站定 12.89
- 62.67 计时 walk：开始 16.29 松杆 19.21 站定 19.63
- 62.67 计时 walk：开始 22.94 松杆 25.75 站定 26.29
- 62.67 狗自己估的终点：前 241 厘米，左 32 厘米，朝向比开始时左偏 18 度
- 62.70 记录： ~/d1_walk/rec_120424_13489.csv
+Stand up -> left=9.46 -> pause=3 -> walk=1.2166 -> pause=3 -> walk=1.2166 -> pause=30 -> lie flat
+2.05 Current state mode 10/999 height 0.06 roll 0.01 pitch -0.01 position (-5.08,-0.53) forward speed -0.00
+6.13 Battery 70.0
+7.13 Stand up
+11.50 Standing stable mode 18/1 height 0.33 roll -0.00 pitch -0.01 position (-5.05,-0.49) forward speed 0.00
+12.02 Turn left in place 9.46 deg, stick 0.5
+12.02 turned 0 deg mode 18/1 height 0.33 roll -0.00 pitch 0.00 position (-5.05,-0.49) forward speed 0.00
+12.53 turned 4 deg mode 18/1 height 0.33 roll 0.01 pitch 0.01 position (-5.05,-0.49) forward speed 0.02
+12.58 Stop, target angle reached, turned 6 deg, elapsed 0.6 s
+13.28 Total turn after settling 8 deg
+13.28 Hold 3 s
+16.29 Walk forward 1.2166 m
+16.29 odometry 0.00 m, stick estimate 0.00 m mode 18/1 height 0.32 roll -0.02 pitch 0.03 position (-5.05,-0.47) forward speed 0.00
+16.80 First step (delay after stick input 0.5 s)
+16.80 odometry 0.01 m, stick estimate 0.03 m mode 18/1 height 0.33 roll -0.01 pitch -0.05 position (-5.05,-0.47) forward speed 0.18
+17.30 odometry 0.24 m, stick estimate 0.28 m mode 18/1 height 0.32 roll 0.04 pitch -0.04 position (-4.91,-0.28) forward speed 0.56
+17.80 odometry 0.49 m, stick estimate 0.53 m mode 18/1 height 0.32 roll 0.01 pitch -0.04 position (-4.77,-0.08) forward speed 0.51
+18.31 odometry 0.72 m, stick estimate 0.78 m mode 18/1 height 0.32 roll 0.02 pitch -0.04 position (-4.63,0.11) forward speed 0.48
+18.81 odometry 0.96 m, stick estimate 1.03 m mode 18/1 height 0.32 roll 0.01 pitch -0.04 position (-4.49,0.30) forward speed 0.51
+19.21 Stop, target distance reached, odometry 1.16 m, stick estimate 1.23 m, elapsed 2.9 s
+19.92 Segment length after settling 1.24 m
+19.92 Hold 3 s
+22.94 Walk forward 1.2166 m
+22.94 odometry 0.00 m, stick estimate 0.00 m mode 18/1 height 0.33 roll -0.02 pitch 0.02 position (-4.32,0.53) forward speed 0.00
+23.39 First step (delay after stick input 0.5 s)
+23.44 odometry 0.02 m, stick estimate 0.05 m mode 18/1 height 0.33 roll -0.01 pitch -0.07 position (-4.31,0.55) forward speed 0.35
+23.94 odometry 0.26 m, stick estimate 0.30 m mode 18/1 height 0.32 roll 0.02 pitch -0.03 position (-4.17,0.75) forward speed 0.50
+24.44 odometry 0.52 m, stick estimate 0.55 m mode 18/1 height 0.32 roll 0.00 pitch -0.02 position (-4.04,0.97) forward speed 0.47
+24.95 odometry 0.76 m, stick estimate 0.80 m mode 18/1 height 0.32 roll -0.00 pitch 0.00 position (-3.92,1.18) forward speed 0.44
+25.45 odometry 1.01 m, stick estimate 1.06 m mode 18/1 height 0.32 roll -0.01 pitch 0.00 position (-3.80,1.39) forward speed 0.45
+25.75 Stop, target distance reached, odometry 1.15 m, stick estimate 1.21 m, elapsed 2.8 s
+26.45 Segment length after settling 1.23 m
+26.45 Hold 30 s
+58.01 Stick released mode 18/1 height 0.33 roll -0.03 pitch 0.03 position (-3.68,1.58) forward speed 0.00
+58.01 Lie down
+60.43 Stable crouch, release torque and lie flat mode 51/999 height 0.16 roll 0.01 pitch -0.01 position (-3.67,1.56) forward speed -0.00
+62.65 Prone confirmed mode 0/999 height 0.06 roll 0.00 pitch -0.01 position (-3.69,1.53) forward speed -0.00
+62.65 Timing heading reference 12.01
+62.66 Timing turn start 12.02 release 12.58 settled 12.89
+62.67 Timing walk start 16.29 release 19.21 settled 19.63
+62.67 Timing walk start 22.94 release 25.75 settled 26.29
+62.67 Onboard endpoint, forward 241 cm, left 32 cm, heading change to the left 18 deg
+62.70 Telemetry ~/d1_walk/rec_120424_13489.csv
 exit=0

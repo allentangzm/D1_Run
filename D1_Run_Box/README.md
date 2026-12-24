@@ -1,82 +1,89 @@
-> Historical archive. Do not deploy these scripts. Front protection was disabled in this study. The original field notes below describe the historical setup. Archived prompts now use English. Controller output and original records keep their original wording.
+# Day 6 · D1 box trials P61–P66
 
-# D1 第 6 天，绕箱子：P61 到 P66
+[All six records](runs/results.csv) · [Earlier left-detour version](backup_20261223_left_detour/README.md) · [Day 5 and archive overview](../README.md)
 
-双击 `run.command`，它自动选下一趟，第一次是 **P61**。一个箱子和两个箱子按原来的排期交替着跑：
+The field team ran the three single-box trials first, followed by three two-box trials. All six controller logs report completion. The six current forms record no contact, including later updates. P65 originally had a blank contact field and was confirmed retrospectively. Contact reports and onboard endpoint estimates are distinct from independent video measurements.
 
-| 编号 | 箱子 |
-|---|---|
-| P61、P63、P65 | 一个 |
-| P62、P64、P66 | 两个 |
+| Order | Layout | Recorded route | Trial IDs | Completion |
+|---|---|---|---|---:|
+| First block | B · one box | One | P61, P63, P65 | 3/3 |
+| Second block | C · two boxes | TwoMiddle | P62, P64, P66 | 3/3 |
 
-**前方防撞是关的，狗看见箱子和人都不会停，只会照着路线走。狗身上没有急停按钮。** 跑的时候旁边一定要有人看着，手放在回车键上。
+**Historical source only. Do not deploy it.** Front protection was disabled. The robot followed fixed commands and could continue toward a person or box. The field notes assumed no reliable independent emergency stop. Remote stopping depended on network availability. These trials did not test V6 on hardware.
 
-## 每一趟怎么做
+## Two-box routes
 
-1. 狗开机，和这台 Mac 连同一个 WiFi（狗的地址是 d1.invalid）。
-2. 摆箱子，**每趟都重新量**，长边都顺着前方。量的是离狗近的那条边的正中间：
+The revised program offered two paths through the same layout. The first two-box trial required a choice. On later trials Enter retained the previous route. The program warned about changes because trials on different routes must be analyzed separately.
 
-   | 这一趟 | 大箱子（35×23） | 小箱子（29.5×22） |
-   |---|---|---|
-   | 一个箱子 | E 往前 102.5、往左 20 厘米 | 拿走 |
-   | 两个箱子 | E 往前 62.5、往左 60 厘米 | E 往前 145.25、往**右** 20 厘米 |
+| Choice | Route | Reason considered | Main limitation |
+|---|---|---|---|
+| 1 | TwoMiddle | Passes between the boxes. The model suggested a tighter endpoint cluster. | The original setup calculation estimated a 7–8% contact fraction with placement errors. |
+| 2 | TwoLeft | Passes left of both boxes. The notes estimated about 40 cm of clearance. | Longer, more endpoint spread and a larger area required on the left. No physical trial in this series used it. |
 
-3. 摆狗：趴着，**鼻尖对准 E 的下沿**，头正对 H，和第 5 天的摆法一样。**头不要偏右**，偏右会让它离箱子更近。
-4. 清场：E 往前 3 米以内，往左 **1.7 米（一个箱子）或 2.4 米（两个箱子）**以内，除了箱子不能有人和东西。人站在右边，离 E 到 H 这条线 1 米以上。
-5. 开始录像，要拍到起点、箱子和终点。
-6. 双击 `run.command`。要登录密码就照常输入，密码直接交给 ssh，程序看不到也不保存。
-7. 它先检查狗。都好了，输入 `GO`，按回车，狗才会动。
-8. 屏幕提示「狗到终点了，站 30 秒」时，在机身正中间的正下方贴一个标记。**趴下以后再量就不准了。**
-9. 按提示填：碰到箱子没有（一定要填）、终点往前和往左多少厘米、备注。
+![Two modeled routes in Layout C](two_box_routes.png)
 
-## 怎么叫停
+The path sketch uses a body envelope and measured step-length assumptions. The dashed line shows the earlier plan from the same starting position. L and R denote left and right of E in centimeters. The blue region is a model of the swept body area. It is not measured foot clearance.
 
-- 跑的窗口里按**回车**。按 Ctrl-C 或者关掉窗口也一样。看着要碰箱子就按。
-- 或者双击 `stop.command`。
-- 狗先停住，大约 8 秒趴平。
-- WiFi 断了，叫停就发不出去，狗会自己走完再趴下。人先离开狗的前方。
+## Setup and measurement
 
-## 路线
+The local coordinates use E as the reference, with forward positive along the E–H line and left positive across it. The long side of each box lay parallel to the forward axis. The team remeasured the midpoint of the edge nearest E for each trial.
 
-- **一个箱子**：左转 45° → 走 1.1314 米 → 右转 45° → 走 1.2 米 → 右转 45° → 走 0.5657 米 → 站 30 秒 → 趴下。就是计划里的 113.14 / 120 / 56.57 厘米。
-- **两个箱子**：左转 75° → 走 1.2423 米 → 右转 75° → 走 1.2785 米 → 右转 45° → 走 1.1314 米 → 站 30 秒 → 趴下。
+| Layout | Box size, length × width × height (cm) | Near edge midpoint, forward and left (cm) | Center, forward and left (cm) |
+|---|---|---|---|
+| B | Large, 35 × 23 × 12.5 | (102.5, 20) | (120, 20) |
+| C | Large, 35 × 23 × 12.5 | (62.5, 60) | (80, 60) |
+| C | Small, 29.5 × 22 × 11.2 | (145.25, −20) | (160, −20) |
 
-两条都从箱子左边绕过去，目标都是往前 240 厘米、往左 40 厘米，都没有按实测步长改过，和第 5 天的做法一样。
+1. The Mac and D1 shared a Wi-Fi network. SSH handled login directly. The launcher did not capture or store the password. The host and account identifiers are redacted here.
+2. In B the small box was absent. The prone robot had its nose over the lower edge of E and faced H. A rightward heading error reduced clearance on the single-box and left-detour plans.
+3. For the middle route, the setup sheet allowed a difference of up to 3 cm between head and tail distances from the E–H line, approximately 3° under the assumed geometry. Either direction of error could cause contact, especially a rightward heading error.
+4. The historical field sheet described clearing 3 m forward and 1.7 m left of E, or 2.4 m left for TwoLeft, apart from the boxes. The observer stood more than 1 m to the right of the E–H line. These dimensions describe the past setup only.
+5. The camera covered the start, boxes and finish. The operator selected the route, reviewed the checks and confirmed the trial. A floor mark below the center of the body during the 30-second standing hold was intended to capture the endpoint before the robot shifted while lying down.
+6. The form required a contact response. Forward and left endpoint measurements and notes could be left blank. The review uses the exact archived fields.
 
-**两个箱子的路线是 12-22 重新设计的，不是计划里原来那条。** 原来那条全长 313.14 厘米，模拟里 20 次碰了 15 次。新的全长 365.22 厘米，不从两个箱子中间穿。写报告时要说明换过路线。
+Enter during motion, Ctrl-C, closing the terminal and the stop launcher requested a stop. The operator watched for potential contact. The old estimate of eight seconds to lie down depended on receiving the request. The robot could continue during a network outage.
 
-用第 2、3 天量出来的步长和转角误差算过（是计算，不是实测）。下面是机身离箱子最近的距离，机身按长 60、宽 45 厘米算，已经给摆腿留了余量：
+## Route definitions
 
-| 起步时头的朝向 | 一个箱子 | 两个箱子 |
+The target was 240 cm forward and 40 cm left. The sequences below omit intermediate pauses. Exact commands and pauses are recorded in each form.
+
+| Route | Nominal sequence | Commanded travel |
+|---|---|---:|
+| One | Left 45°, 1.1314 m, right 45°, 1.2 m, right 45°, 0.5657 m | 289.71 cm |
+| TwoMiddle | 1.12 m, left 35°, 0.70 m, right 40°, 0.65 m | 247.00 cm |
+| TwoLeft | Left 75°, 1.2423 m, right 75°, 1.2785 m, right 45°, 1.1314 m | 365.22 cm |
+
+The One and TwoLeft lengths did not include measured stride corrections. The middle route used walking and turning errors measured on Days 2 and 3. All three recorded TwoMiddle runs began with **1.12 m**. The 1.20 m worksheet variant is a different condition.
+
+Both two-box options replaced the original 313.14 cm route. That plan specified a right turn of 45°, 0.5657 m, a left turn of 81.87°, 2 m, a right turn of 81.87° and 0.5657 m. The revised planning notes estimated contact with the large box in about 30% of modeled runs when starting with the nose aligned at E. This prompted a revised middle path.
+
+## Planning estimates from the historical notes
+
+These are calculations based on the earlier calibration. They assume a 60 × 45 cm body envelope with an allowance for leg swing. The estimates for 35°, 40° and 75° turns were inferred from 45° data. The original notes do not specify a seed or denominator for every percentage. No simulation was rerun for this archive.
+
+| Initial heading | TwoMiddle | TwoLeft |
 |---|---|---|
-| 正对 H | 约 36 厘米 | 约 36 厘米 |
-| 偏右 5° | 约 22 厘米 | 约 26 厘米 |
-| 偏右 10° | 约 9 厘米 | 约 17 厘米 |
+| Aligned with H | About 7 cm, about 1 contact per 100 | About 43 cm |
+| 5° left | About 6 cm, about 2 contacts per 100 | About 51 cm |
+| 5° right | About 1 cm, over 30% contact | About 34 cm |
+| 10° left | About 90% contact | About 57 cm |
+| 10° right | Contact in every modeled case reported | About 25 cm |
+| Forward endpoint when aligned | 239–251 cm | 228–250 cm |
+| Left endpoint when aligned | 38–54 cm | 29–84 cm |
 
-起步朝向正的话，终点大约在：一个箱子，往前 237 到 256、往左 33 到 77 厘米；两个箱子，往前 226 到 254、往左 28 到 101 厘米。75° 的转弯没有实测过，是按 45° 的误差推的。
+With about 3° of heading error and 3 cm of position error, the model reported 7–8% contact for TwoMiddle and 0 contacts in 3,000 calculations for TwoLeft. For One, clearance estimates were about 36 cm when aligned, 22 cm at 5° right and 9 cm at 10° right. The aligned endpoint ranges were 237–256 cm forward and 33–77 cm left. None of these estimates establishes safe clearance.
 
-## 规矩
+## Protocol and records
 
-- 同一种箱子的三趟，路线、箱子位置和摆法都不要改。
-- 中途停下的那一趟，编号就算用掉了，不能用补跑顶替。狗没站起来的不算。
-- 不要把距离加长。
-- 21:40 那次箱子右移 15 厘米的 S02 是另一种条件，不要和这几趟混在一起算。
+The three repeats of each condition were intended to use the same route, box geometry and starting pose. Route extensions were excluded. An abort consumed a trial ID, while a failure to stand did not. A retry could never replace the original record. The 21:40 S02 check with the box shifted 15 cm to the right belongs to a separate condition.
 
-## 结果在哪
+Each subfolder of [runs](runs/) contains a run.json form, event log and telemetry table. The desktop program regenerated the summary from the forms. The independent endpoint fields are `x_forward_cm` and `y_left_cm`. The `robot_est_*` values are the robot's estimates. See the [Layout B](https://github.com/allentangzm/Gate2D/tree/main/hardware/layout_b) and [Layout C](https://github.com/allentangzm/Gate2D/tree/main/hardware/layout_c) video analyses.
 
-- `runs/results.csv`：每趟一行，可以直接交给 ChatGPT 分析。`route` 一栏 One 是一个箱子，Two 是两个箱子。
-- `runs/P61_a1_…/`：那一趟的日志、狗自己的记录和填的数。填错了改里面的 `run.json`。
-- 算成绩只用人量的 `x_forward_cm`、`y_left_cm`。`robot_est_…` 是狗自己估的，不能当成绩。
+The historical interface included a connection check, a host override and separate run and stop launchers. Offline examples from this directory are shown below.
 
-## 别的命令
+```sh
+python3 -B d1run.py list
+python3 -B d1run.py show P62
+```
 
-~~~text
-Archived CLI options
-list      Show the schedule and recorded results
-show ID   Preview the actions offline
-check     Read controller status
-ID        Select a trial by identifier
-D1_HOST   Historical host override
-~~~
-
-这个程序由 AI 协助编写，由第 5 天跑过 14 趟的 `D1_Run` 改来，在模拟的狗上测过。**这两条绕箱子的路线都还没有在真狗上走过**，P61 和 P62 请多留神。
+The team adapted the Day 5 software with AI assistance. The original development notes described mock testing and the three completed one-box runs before the two-box trials. The final records now include the three middle-route runs. Codex assisted with the English archive and offline checks.

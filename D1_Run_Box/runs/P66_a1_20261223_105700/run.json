@@ -1,0 +1,22 @@
+{
+ "trial": "P66",
+ "attempt": 1,
+ "route": "TwoMiddle",
+ "steps": "walk=1.12 pause=3 left=35 pause=3 walk=0.7 pause=3 right=40 pause=3 walk=0.65 pause=30",
+ "start": "2026-12-23 10:57:00",
+ "status": "COMPLETED",
+ "exit_code": 0,
+ "front_avoidance": "off",
+ "box_cm": "box1 center 80,60; 35 x 23 x 12.5 high; box2 center 160,-20; 29.5 x 22 x 11.2 high",
+ "start_pose": "prone, nose at lower edge of E, facing H",
+ "controller_sha256": "e5cd45b7a4783673883b3c386d5971ab816c0eb5eba11f1a279cc0ec9091680e",
+ "folder": "P66_a1_20261223_105700",
+ "dog_log": "run_P66_a1_105700.log",
+ "robot_est_x_cm": 235,
+ "robot_est_y_cm": 36,
+ "dog_rec": "rec_025813_7505.csv",
+ "contact": 0,
+ "x_forward_cm": "",
+ "y_left_cm": "",
+ "notes": ""
+}

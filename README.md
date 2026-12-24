@@ -1,67 +1,58 @@
-> Historical archive. Do not deploy these scripts. Front protection was disabled in this study. The original field notes below describe the historical setup. Archived prompts now use English. Controller output and original records keep their original wording.
+# D1 field records
 
-# D1 第 5 天实验 P46–P60：在这台 Mac 上直接跑
+This private archive contains the Mac programs and the records from two stages of the Gate2D study. The 20 completed physical runs used fixed commands. These data do not measure V6 performance on the D1.
 
-双击 `run.command`，它自动选排期里的下一趟。第一次打开会是 **P47 Late**。
+| Study | Trial IDs in this repository | Records | Telemetry samples |
+|---|---|---:|---:|
+| [Day 5 · Open field](runs/results.csv) | P47–P60 | 14 | 44,387 |
+| [Day 6 · One or two boxes](D1_Run_Box/README.md) | P61–P66 | 6 | 22,445 |
 
-**前方防撞是关的，狗看见人和东西也不会停。狗身上没有急停按钮。** 跑的时候，狗旁边一定要有人看着。
+**Historical source only. Do not deploy it.** Front obstacle protection was off in these runs. The original programs could not rely on an independent emergency stop. A remote stop request depended on a working network. The repository uses redacted connection details and English event labels for offline review.
 
-## 每一趟怎么做
+[Verification and provenance](ARCHIVE.md) · [Day 6 data](D1_Run_Box/runs/results.csv) · [Day 6 route options](D1_Run_Box/README.md#two-box-routes) · [Gate2D field analysis](https://github.com/allentangzm/Gate2D/tree/main/hardware)
 
-1. 狗开机，和这台 Mac 连同一个 WiFi（狗的地址是 d1.invalid）。
-2. 狗在 E 点趴着，机身正中对准 E，头朝 H。
-3. 路线和前方清空，人站在侧面。开始录像。
-4. 双击 `run.command`。第一次会问狗的登录密码，照常输入；密码直接交给 ssh，程序看不到也不保存。
-5. 它先检查狗，再列一遍注意事项。都好了，输入 `GO`，按回车。狗这时才会动。
-6. 屏幕提示「狗到终点了，站 30 秒」时，马上在地上贴两个标记：机身正中间的正下方、鼻尖的正下方。**趴下以后再量就不准了。**
-7. 狗趴平后，按提示填数：往前多少厘米、往左多少厘米、鼻尖离墙多少厘米、碰到东西没有、录像文件名。
-8. 把狗搬回 E 点，头朝 H，再双击就是下一趟。
+## Day 5 · P46–P60
 
-## 怎么叫停
+The task was to reach a target 240 cm forward and 40 cm left of E. All three routes used a 30-second standing hold for measurement. The schedule allocated five trials to each route. P46 had separate earlier attempts and was already marked as used when this program began with P47 Late.
 
-- 跑的窗口里按**回车**。按 Ctrl-C 或者关掉窗口也一样。
-- 或者双击 `stop.command`。
-- 狗先停住，大约 8 秒趴平。
-- WiFi 断了，叫停就发不出去，狗会自己走完这一趟再趴下。屏幕会大字提醒，人先离开狗的前方。连接恢复后，已经按下的叫停会自动补发。
+| Route | Planned sequence | Records here |
+|---|---|---:|
+| Early | Left 45°, forward 0.566 m, right 45°, forward 2 m | 4 |
+| Late | Forward 2 m, left 45°, forward 0.566 m | 5 |
+| Direct | Left 9.46°, forward 1.2166 m twice | 5 |
 
-## 三条路线
+Late omitted the last turn back to the original heading in every repeat. The score used position only, and an extra turn could introduce error. The schedule was randomized before collection. A change of order or a retry required a separate confirmation. An aborted trial retained its ID. A failed start without motion did not consume an ID. The protocol prohibited extending a route or replacing an original result with a retry.
 
-目标都是往前 240 厘米、往左 40 厘米。走完都站 30 秒。
+P46 had two supplementary remote completions on December 22 at 17:41 and 17:54. Neither belongs to the 14 records here. The [open-field analysis](https://github.com/allentangzm/Gate2D/tree/main/hardware/empty) documents the separate attempts.
 
-| 路线 | 动作 |
-|---|---|
-| Early | 左转 45° → 走 0.566 米 → 右转 45° → 走 2 米 |
-| Late | 走 2 米 → 左转 45° → 走 0.566 米（**走完不转回正**） |
-| Direct | 左转 9.46° → 走 1.2166 米 → 再走 1.2166 米 |
+## Historical field procedure
 
-Late 走完不转回正，因为成绩只看位置，不看朝向，再转一次只会多带进误差。五趟 Late 都这样，不要中途改。
+1. The operator connected the Mac and D1 to the same Wi-Fi network. SSH handled authentication directly. The recording program did not store the password.
+2. The early setup sheet specified a prone robot centered at E facing H. The operator later clarified that the nose was aligned with the lower edge of E. The standing back marker and the floor reference must be distinguished in any reanalysis.
+3. The operator cleared the route and the area ahead, stood to the side and started a recording covering the start and finish.
+4. The Mac launcher selected the next scheduled slot. The software displayed its checks and required explicit confirmation. Enter alone at the confirmation prompt canceled the attempt.
+5. During the final standing hold, the intended measurements used two floor marks beneath the body center and the nose. Lying down shifts the body, so a prone measurement would change the reference.
+6. After the robot lay down, the form asked for forward and left displacement, distance from the nose mark to the wall, any contact, the video filename and notes. The team then reset the robot for the next slot.
 
-## 规矩
+### Stop behavior in the original notes
 
-- 顺序是随机排好的，照着跑。要跳着跑或者重跑，程序会再问一次。
-- 中途停下的那一趟，编号就算用掉了，不能用补跑顶替。狗根本没站起来走的，编号不占用。
-- P46 在 12-22 已经由远程走完两趟，这里当作跑过。它算不算正式成绩，你们自己定。
-- 不要把距离加长。
-- P61–P66（摆箱子）不在这里。
+Enter during motion, Ctrl-C, closing the terminal or the separate stop launcher requested a stop. The notes estimated about eight seconds to reach a prone position. During an outage the request might not arrive, and the robot could continue along the route. The active program warned the operator to stay out of its path and retried a pending request after reconnection. These are historical observations and assumptions. The estimates are not guarantees.
 
-## 结果在哪
+### Reading the records
 
-- `runs/results.csv`：每趟一行，可以直接交给 ChatGPT 分析。
-- `runs/P47_a1_…/`：那一趟的日志、狗自己的记录和填的数。填错了改里面的 `run.json`，下次跑完表格会跟着更新。
-- `x_forward_cm`、`y_left_cm` 是人量的，算成绩用这两列。`robot_est_…` 是狗自己估的，不能当成绩。
-- `front_avoidance` 是 `off`，和之前开着防撞的几次要分开算。
+- [runs/results.csv](runs/results.csv) has one row per attempt. Each trial directory contains a run.json form, an event log and a raw telemetry CSV. The original program rebuilt the summary from the individual forms when saving a run.
+- The fields `x_forward_cm` and `y_left_cm` were intended for independent measurements. The original blanks are preserved. The `robot_est_*` fields are onboard estimates. Use separate video analysis for independently estimated positions.
+- Twelve original forms report no contact. P59 and P60 have blank contact fields. The operator later reported no contact for both, giving 0 contacts in 14 reports when follow-up evidence is included. Preserve that distinction.
+- The recorded `front_avoidance` value was `off`. Keep these observations separate from earlier runs with protection enabled.
 
-## 别的命令
+### Reviewing the software offline
 
-在这个文件夹里打开终端：
+The original interface used `list` for the schedule and results, `show` for a route preview, `check` for a remote status query and trial IDs for individual selections. The host could be overridden with `D1_HOST`. The launchers were `run.command` and `stop.command`. The archive retains these files for inspection. The following examples are offline only.
 
-~~~text
-Archived CLI options
-list      Show the schedule and recorded results
-show ID   Preview the actions offline
-check     Read controller status
-ID        Select a trial by identifier
-D1_HOST   Historical host override
-~~~
+```sh
+python3 -B d1run.py list
+python3 -B d1run.py show P48
+python3 -B test_archive.py
+```
 
-这个程序由 AI 协助编写。在模拟的狗上测过，走完、叫停、断网都试过；**还没有在真狗上跑过**，第一趟请多留神。
+The original development note described mock tests of completion, stopping and disconnection before the first physical trial. The run folders document subsequent field use. Codex assisted with programming, source preparation, English text and consistency checks.

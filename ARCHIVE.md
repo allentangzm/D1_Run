@@ -1,17 +1,34 @@
-# D1_Run | Day 5 source archive
+# Data provenance and offline verification
 
-Historical source and 14 physical records, P47 through P60. P46 is documented separately. The original local files remain untouched. The archive replaces the private host, login, home path and operator identifier. The transient lock is excluded. The archived launchers have no executable bit. No controller software is installed by this snapshot. Do not use this archive for motion. The historical program disables forward obstacle protection and depends on network connectivity for remote stopping.
+[Open-field trials](README.md) · [Box trials](D1_Run_Box/README.md) · [Backup source](D1_Run_Box/backup_20261223_left_detour/)
 
-All 14 run records report completion. Twelve report no contact. Two have unknown contact status. Blank video and independent endpoint fields are preserved. Onboard estimates do not establish independent accuracy. Physical trials used a fixed schedule. No simulation or motion was run in preparing this archive. Codex assisted redaction, file pairing checks and documentation.
+This archive contains the Day 5 and Day 6 desktop programs, the older left-detour variant, two results tables and 20 physical run folders. It contains no robot firmware, video, credentials or live validation of the English interface. The original research files remain separate.
 
-## Day 5 corrections and Day 6 source
+| Dataset | Forms | Event logs | Event lines | Telemetry CSVs | Telemetry rows |
+|---|---:|---:|---:|---:|---:|
+| P47–P60 | 14 | 14 | 676 | 14 | 44,387 |
+| P61–P66 | 6 | 6 | 408 | 6 | 22,445 |
+| Total | 20 | 20 | 1,084 | 20 | 66,832 |
 
-The operator subsequently confirmed no contact on P59 and P60. This brings the reported total to zero contacts across 14 known outcomes for P47–P60. The original two blanks remain in the historical data.
+## Evidence
 
-[D1_Run_Box](D1_Run_Box/) preserves the Day 6 desktop source, launchers and original notes. Host, username and operator name were replaced. Launchers have no executable bit. The snapshot includes no run folders or recordings. The program disables forward protection. Do not deploy this archive. A defined route does not establish that a trial was attempted or that it is safe. See the [Layout B observations](https://github.com/allentangzm/Gate2D/tree/main/hardware/layout_b) for the three recorded trials. Codex assisted redaction and checking.
+- The 20 run.json files, two results.csv summaries and 20 telemetry CSVs retain their original bytes. Empty fields stay empty. The on-device recorder used its own time base. Pair filenames using the form, without inferring synchronization from the two filename timestamps.
+- Each event log is an English rendering of one controller log. The preparation check compared every signed numeric token on each corresponding line with its source. Event order, timing, route numbers, headings, signs, trace filenames and exit codes were preserved. Home paths were shortened. These logs are derived text, distinct from the raw controller files.
+- The eight entries in [controller_labels.json](controller_labels.json) match the English event text. The archived readers expect that vocabulary. Keep the original reader and labels with the original device logs. Do not substitute these files on a robot.
+- P59 and P60 retain blank contact fields. The operator later reported no contact. The latest P65 form records no contact after follow-up. Controller completion alone cannot establish contact status or independent endpoint accuracy.
+- The two-box figure is an English illustration of the historical model. It was localized using the built-in image generation tool. Consult the tables and logged commands for exact distances. It is unsuitable for coordinate extraction, calibration or measuring clearance.
+- The Mac launchers retain their names without executable permissions. The host, account, home directory and operator name were redacted. The original program used disabled front protection and network-dependent stopping. Do not use this archive to control hardware.
+- Codex assisted with the source, documentation, figure, event-label mapping and verification. The field team supplied the original measurements and observations. No new physical trial or simulation was conducted during preparation.
 
-## Code and record formats
+## Verify the archive
 
-The source comments, terminal messages, input prompts and shell launchers now use English. The archive still uses redacted connection details and non-executable launchers. The case-sensitive confirmation words are `GO`, `REPEAT` and `SKIP`. Empty start confirmations cancel. The historical notes and data retain their original language. The eight strings in `controller_labels.json` are exact labels emitted by the original controller. Translating them would break legacy log matching.
+From the repository root on macOS or another Unix system with Python 3, run the following commands.
 
-Run `python3 -B test_archive.py` to check the parser with recorded data and simulated responses. The tests block external processes and replace the transport. They check cancellation, stand failures, aborted trials and the 14 saved endpoint records. Codex assisted with localization and offline verification. This archive has no hardware validation for the revised interface.
+```sh
+python3 -B test_archive.py
+python3 -B d1run.py list
+python3 -B D1_Run_Box/d1run.py list
+python3 -B D1_Run_Box/d1run.py show P62
+```
+
+The tests use temporary output folders, block external processes and replace the transport with mocks. They compare all 20 parsed event logs against their forms, verify the summary rows and telemetry references, test cancellation and failure handling, and distinguish the two choices in the revised program. The examples above read local files only. The checks do not establish controller safety, hardware performance or a general collision probability.

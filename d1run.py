@@ -14,7 +14,7 @@ import csv, fcntl, json, os, queue, re, select, shlex, signal, subprocess, sys, 
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-# The controller emits fixed wire labels. Keep their exact spelling in the data file.
+# Match the English event labels in this offline archive.
 LOG_LABELS = json.loads((HERE / "controller_labels.json").read_text(encoding="utf-8"))
 RUNS = Path(os.environ.get("D1RUN_OUT", str(HERE / "runs")))
 HOST = os.environ.get("D1_HOST", "d1.invalid")

@@ -1,10 +1,10 @@
 {
-  "prone": "趴平了",
-  "final_hold": "停 30 秒",
-  "stand": "站起",
-  "stand_failed": "还是没站起来",
-  "endpoint": "狗自己估的终点：前",
-  "left": "厘米，左",
-  "cm": "厘米",
-  "record": "记录："
+  "prone": "Prone confirmed",
+  "final_hold": "Hold 30 s",
+  "stand": "Stand up",
+  "stand_failed": "Stand failed",
+  "endpoint": "Onboard endpoint, forward",
+  "left": "cm, left",
+  "cm": "cm",
+  "record": "Telemetry"
 }
