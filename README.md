@@ -1,3 +1,5 @@
+> Historical archive. Do not deploy these scripts. Front protection was disabled in this study. The original field notes below describe the historical setup. Archived prompts now use English. Controller output and original records keep their original wording.
+
 # D1 第 5 天实验 P46–P60：在这台 Mac 上直接跑
 
 双击 `run.command`，它自动选排期里的下一趟。第一次打开会是 **P47 Late**。
@@ -10,7 +12,7 @@
 2. 狗在 E 点趴着，机身正中对准 E，头朝 H。
 3. 路线和前方清空，人站在侧面。开始录像。
 4. 双击 `run.command`。第一次会问狗的登录密码，照常输入；密码直接交给 ssh，程序看不到也不保存。
-5. 它先检查狗，再列一遍注意事项。都好了，输入 `走`，按回车。狗这时才会动。
+5. 它先检查狗，再列一遍注意事项。都好了，输入 `GO`，按回车。狗这时才会动。
 6. 屏幕提示「狗到终点了，站 30 秒」时，马上在地上贴两个标记：机身正中间的正下方、鼻尖的正下方。**趴下以后再量就不准了。**
 7. 狗趴平后，按提示填数：往前多少厘米、往左多少厘米、鼻尖离墙多少厘米、碰到东西没有、录像文件名。
 8. 把狗搬回 E 点，头朝 H，再双击就是下一趟。
@@ -53,12 +55,13 @@ Late 走完不转回正，因为成绩只看位置，不看朝向，再转一次
 
 在这个文件夹里打开终端：
 
-```
-python3 d1run.py list        看排期和结果
-python3 d1run.py show P48    只看动作，不连狗
-python3 d1run.py check       只检查狗，不动
-python3 d1run.py P50         指定跑哪一趟
-D1_HOST=新地址 python3 d1run.py    狗的地址变了时用
-```
+~~~text
+Archived CLI options
+list      Show the schedule and recorded results
+show ID   Preview the actions offline
+check     Read controller status
+ID        Select a trial by identifier
+D1_HOST   Historical host override
+~~~
 
 这个程序由 AI 协助编写。在模拟的狗上测过，走完、叫停、断网都试过；**还没有在真狗上跑过**，第一趟请多留神。

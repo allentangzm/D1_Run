@@ -1,4 +1,4 @@
-> Historical source archive. Do not run on hardware. Front protection was disabled. The original instructions below are retained for provenance.
+> Historical archive. Do not deploy these scripts. Front protection was disabled in this study. The original field notes below describe the historical setup. Archived prompts now use English. Controller output and original records keep their original wording.
 
 # D1 第 6 天，绕箱子：P61 到 P66
 
@@ -25,7 +25,7 @@
 4. 清场：E 往前 3 米以内，往左 **1.7 米（一个箱子）或 2.4 米（两个箱子）**以内，除了箱子不能有人和东西。人站在右边，离 E 到 H 这条线 1 米以上。
 5. 开始录像，要拍到起点、箱子和终点。
 6. 双击 `run.command`。要登录密码就照常输入，密码直接交给 ssh，程序看不到也不保存。
-7. 它先检查狗。都好了，输入 `走`，按回车，狗才会动。
+7. 它先检查狗。都好了，输入 `GO`，按回车，狗才会动。
 8. 屏幕提示「狗到终点了，站 30 秒」时，在机身正中间的正下方贴一个标记。**趴下以后再量就不准了。**
 9. 按提示填：碰到箱子没有（一定要填）、终点往前和往左多少厘米、备注。
 
@@ -70,11 +70,13 @@
 
 ## 别的命令
 
-```
-python3 d1run.py list        看六趟的结果
-python3 d1run.py show P62    只看动作，不连狗
-python3 d1run.py check       只检查狗，不动
-D1_HOST=新地址 python3 d1run.py    狗的地址变了时用
-```
+~~~text
+Archived CLI options
+list      Show the schedule and recorded results
+show ID   Preview the actions offline
+check     Read controller status
+ID        Select a trial by identifier
+D1_HOST   Historical host override
+~~~
 
 这个程序由 AI 协助编写，由第 5 天跑过 14 趟的 `D1_Run` 改来，在模拟的狗上测过。**这两条绕箱子的路线都还没有在真狗上走过**，P61 和 P62 请多留神。

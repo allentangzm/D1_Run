@@ -1,4 +1,4 @@
 #!/bin/bash
-# 双击：叫停。松杆、蹲下、趴平，大约 8 秒。
+# Historical stop request. Release control and return to prone (about 8 seconds).
 cd "$(dirname "$0")" && /usr/bin/python3 d1run.py stop
-echo; read -r -p "按回车关闭这个窗口"
+echo; read -r -p "Press Enter to close this window"
